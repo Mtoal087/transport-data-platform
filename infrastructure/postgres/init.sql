@@ -1,0 +1,10 @@
+CREATE SCHEMA IF NOT EXISTS raw;
+CREATE SCHEMA IF NOT EXISTS analytics;
+
+CREATE TABLE IF NOT EXISTS raw.pipeline_runs (
+    pipeline_run_id UUID PRIMARY KEY,
+    pipeline_name VARCHAR(100) NOT NULL,
+    started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    completed_at TIMESTAMPTZ,
+    status VARCHAR(30) NOT NULL DEFAULT 'RUNNING'
+);
