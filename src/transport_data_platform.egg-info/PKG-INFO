@@ -1,0 +1,29 @@
+Metadata-Version: 2.4
+Name: transport-data-platform
+Version: 0.1.0
+Summary: Real-time public transportation data engineering platform
+Requires-Python: <3.14,>=3.13
+Requires-Dist: requests<3,>=2.32
+Requires-Dist: pandas<3,>=2.2
+Requires-Dist: pyarrow<25,>=18
+Requires-Dist: pyspark==4.0.1
+Requires-Dist: confluent-kafka<3,>=2.8
+Requires-Dist: gtfs-realtime-bindings>=1.0.0
+Requires-Dist: protobuf<7,>=5
+Requires-Dist: psycopg[binary]<4,>=3.2
+Requires-Dist: sqlalchemy<3,>=2.0
+Requires-Dist: boto3<2,>=1.35
+Requires-Dist: pydantic<3,>=2.10
+Requires-Dist: pydantic-settings<3,>=2.7
+Requires-Dist: python-dotenv<2,>=1.0
+Requires-Dist: tenacity<10,>=9
+Requires-Dist: structlog<26,>=24
+Provides-Extra: dev
+Requires-Dist: pytest<10,>=8; extra == "dev"
+Requires-Dist: pytest-cov<8,>=6; extra == "dev"
+Requires-Dist: ruff<1,>=0.9; extra == "dev"
+Requires-Dist: mypy<2,>=1.14; extra == "dev"
+Provides-Extra: quality
+Requires-Dist: pandera[pandas]<1,>=0.22; extra == "quality"
+Provides-Extra: dbt
+Requires-Dist: dbt-postgres<2,>=1.9; extra == "dbt"
