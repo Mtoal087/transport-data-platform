@@ -1,4 +1,5 @@
 
+import hashlib
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from shutil import copyfileobj
@@ -157,3 +158,13 @@ def extract_gtfs_feed(
     )
 
     return output_dir
+
+def calculate_file_checksum(file_path: Path) -> str:
+    digest = hashlib.sha256()
+    with file_path.open("rb") as file:
+        while True:
+            chunk = file.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
