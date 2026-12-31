@@ -168,3 +168,4 @@ def calculate_file_checksum(file_path: Path) -> str:
                 break
             digest.update(chunk)
     return digest.hexdigest()
+

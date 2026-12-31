@@ -22,3 +22,28 @@ def create_pipeline_run(pipeline_name: str) -> str:
         conn.execute(stmt, params)
     engine.dispose()
     return str(uid)
+
+
+def update_pipeline_run_status(
+    pipeline_run_id: str,
+    status: str,
+) -> None:
+    engine = get_engine()
+    params = {
+        "pipeline_run_id": pipeline_run_id,
+        "status": status,
+    }
+    stmt = text("""
+        update raw.pipeline_runs
+        set status = cast(:status as varchar(30)),
+            completed_at = case 
+                when cast(:status as varchar(30)) in ('SUCCESS','FAILED') 
+                then NOW() 
+            end
+        where pipeline_run_id = :pipeline_run_id
+    """)
+    try:
+        with engine.begin() as conn:
+            conn.execute(stmt, params)
+    finally:
+        engine.dispose()
